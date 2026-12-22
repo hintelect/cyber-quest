@@ -1,0 +1,20 @@
+/* mission 6 */
+.mx-m6-scene { display: grid; grid-template-columns: 9em 1fr; gap: 1em; align-items: center; }
+.mx-gamer { display: flex; flex-direction: column; align-items: center; gap: 0.2em; animation: mx-bob 3s ease-in-out infinite; }
+.mx-gamer-sub { font-size: 0.8em; color: #a9bde6; }
+.mx-gchat { border-radius: 1em; overflow: hidden; background: #0c1430; border: 0.16em solid #3ee0c0; box-shadow: 0 0 1em rgba(62, 224, 192, 0.3); }
+.mx-gchat-bar { display: flex; align-items: center; gap: 0.5em; padding: 0.4em 0.9em; background: linear-gradient(180deg, #1c2d5c, #12204a); font-size: 0.95em; }
+.mx-gchat-dot { width: 0.7em; height: 0.7em; border-radius: 50%; background: #4fd35f; box-shadow: 0 0 0.5em #4fd35f; }
+.mx-gchat-log { display: flex; flex-direction: column; gap: 0.5em; padding: 0.7em 0.9em; height: 15em; overflow-y: auto; scroll-behavior: smooth; }
+.mx-gmsg { max-width: 82%; padding: 0.5em 0.85em; border-radius: 1em; font-size: 1.05em; line-height: 1.3; animation: mx-pop 0.25s ease both; }
+.mx-gmsg-them { align-self: flex-start; background: #eaf2ff; color: #14264f; border-bottom-left-radius: 0.25em; }
+.mx-gmsg-me { align-self: flex-end; background: linear-gradient(180deg, #4b9bff, #1f55c9); border-bottom-right-radius: 0.25em; }
+.mx-gmsg-sys { align-self: center; background: rgba(240, 80, 80, 0.25); border: 0.12em solid #ff7b7b; color: #ffd3d3; }
+.mx-gmsg-name { font-size: 0.75em; font-weight: 900; color: #14a98e; }
+.mx-m6-final-q { text-align: center; font-size: 1.3em; color: #ffd75a; }
+.mx-m6-final { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; }
+@media (max-width: 720px) {
+  .mx-m6-scene { grid-template-columns: 1fr; }
+  .mx-gamer { flex-direction: row; justify-content: center; gap: 0.6em; }
+  .mx-m6-final { grid-template-columns: 1fr; }
+}

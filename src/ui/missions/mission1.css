@@ -1,0 +1,5 @@
+.mx-m1-stage { display: flex; flex-direction: column; gap: 0.9em; }
+.mx-m1-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; }
+@media (max-width: 720px) {
+  .mx-pwfield { font-size: 1.7em; }
+}

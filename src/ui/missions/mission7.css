@@ -1,0 +1,13 @@
+.mx-m7-deck { position: relative; display: grid; place-items: center; min-height: 11.5em; margin: 0.2em 0 0.8em; }
+.mx-m7-stack { position: absolute; width: 21em; height: 8em; border-radius: 1.2em; background: rgba(120, 170, 255, 0.25); transform: translateY(0.4em) rotate(-2deg); border: 0.12em solid rgba(150, 200, 255, 0.4); }
+.mx-m7-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; }
+.mx-infocard {
+  position: relative; display: flex; align-items: center; gap: 0.9em; width: min(24em, 100%); padding: 1em 1.3em; border-radius: 1.2em;
+  background: #f4f7ff; color: #14264f; border: 0.18em solid #8fc3ff; box-shadow: 0 0.4em 1em rgba(0, 10, 40, 0.45);
+}
+.mx-infocard-emoji { font-size: 3.4em; line-height: 1; flex: none; }
+.mx-infocard-text { font-size: 1.5em; font-weight: 900; line-height: 1.2; }
+.mx-fly-share { animation: mx-fly-share 0.7s ease-in 0.1s both; }
+.mx-fly-secret { animation: mx-fly-secret 0.7s ease-in 0.1s both; }
+@keyframes mx-fly-share { 0% { opacity: 1; } 60% { opacity: 1; } 100% { opacity: 0; transform: translate(-13em, 11em) scale(0.25) rotate(-14deg); } }
+@keyframes mx-fly-secret { 0% { opacity: 1; } 60% { opacity: 1; } 100% { opacity: 0; transform: translate(13em, 11em) scale(0.25) rotate(14deg); } }

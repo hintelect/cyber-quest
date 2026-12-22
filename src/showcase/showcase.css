@@ -1,0 +1,43 @@
+/* Showcase autopilot: highlight ring on the element it is about to click (lazy chunk only, never in normal play). */
+.sc-pick {
+  position: relative;
+  z-index: 2;
+  outline: 0.22em solid #ffe066 !important;
+  outline-offset: 0.18em;
+  box-shadow: 0 0 0 0.45em rgba(255, 224, 102, 0.35), 0 0 1.4em 0.4em rgba(255, 214, 64, 0.75) !important;
+  transform: scale(1.05);
+  transition: transform 0.18s ease-out, box-shadow 0.18s ease-out;
+  animation: sc-pick-pulse 0.85s ease-in-out infinite;
+}
+
+@keyframes sc-pick-pulse {
+  0%,
+  100% {
+    outline-color: #ffe066;
+  }
+  50% {
+    outline-color: #fff6c2;
+  }
+}
+
+/* A deliberate wrong pick (mistake beats): the same ring in red, so the mistake reads as intentional. */
+.sc-pick-wrong {
+  position: relative;
+  z-index: 2;
+  outline: 0.22em solid #ff4d5e !important;
+  outline-offset: 0.18em;
+  box-shadow: 0 0 0 0.45em rgba(255, 77, 94, 0.35), 0 0 1.4em 0.4em rgba(255, 46, 70, 0.75) !important;
+  transform: scale(1.05);
+  transition: transform 0.18s ease-out, box-shadow 0.18s ease-out;
+  animation: sc-pick-wrong-pulse 0.85s ease-in-out infinite;
+}
+
+@keyframes sc-pick-wrong-pulse {
+  0%,
+  100% {
+    outline-color: #ff4d5e;
+  }
+  50% {
+    outline-color: #ffc2c8;
+  }
+}

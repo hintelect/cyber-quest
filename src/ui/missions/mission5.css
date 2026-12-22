@@ -1,0 +1,37 @@
+/* mission 5 */
+.mx-m5-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 1.2em; align-items: start; }
+.mx-inbox-title { font-size: 1.2em; font-weight: 900; color: #9fc4ff; display: flex; align-items: center; gap: 0.5em; }
+.mx-inbox { display: grid; gap: 0.45em; min-height: 6em; }
+.mx-mail {
+  display: flex; gap: 0.6em; align-items: center; width: 100%; padding: 0.5em 0.8em; border-radius: 0.9em; text-align: left; color: #fff; cursor: pointer;
+  font: 800 1em/1.2 'Nunito', system-ui, sans-serif; background: rgba(8, 18, 46, 0.6); border: 0.14em solid rgba(120, 190, 255, 0.4);
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease; overflow: hidden;
+}
+.mx-mail:hover:not(:disabled) { transform: translateX(0.2em); background: rgba(40, 70, 140, 0.7); }
+.mx-mail:focus-visible { outline: 0.2em solid #8fd6ff; }
+.mx-mail:disabled { cursor: default; }
+.mx-mail-sel { border-color: #ffd75a; background: rgba(60, 90, 170, 0.75); box-shadow: 0 0 0.8em rgba(255, 215, 90, 0.4); }
+.mx-mail-ico { font-size: 1.8em; line-height: 1; flex: none; }
+.mx-mail-txt { display: grid; min-width: 0; }
+.mx-mail-from { font-weight: 900; font-size: 1.05em; }
+.mx-mail-subj { color: #ffd75a; font-size: 0.95em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mx-mail-prev { color: #a9bde6; font-size: 0.85em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mx-mail-out { pointer-events: none; animation: mx-mail-read 0.7s ease 0.35s both; }
+.mx-mail-out-trash { animation-name: mx-mail-trash; }
+@keyframes mx-mail-read { 0% { opacity: 1; } 55% { opacity: 0; transform: translateX(-4em) scale(0.8); max-height: 4.5em; } 100% { opacity: 0; transform: translateX(-4em) scale(0.8); max-height: 0; padding-top: 0; padding-bottom: 0; margin-top: -0.45em; border-width: 0; } }
+@keyframes mx-mail-trash { 0% { opacity: 1; } 55% { opacity: 0; transform: translateY(2em) scale(0.5) rotate(8deg); max-height: 4.5em; } 100% { opacity: 0; transform: translateY(2em) scale(0.5); max-height: 0; padding-top: 0; padding-bottom: 0; margin-top: -0.45em; border-width: 0; } }
+.mx-inbox-empty { text-align: center; font-size: 1.15em; color: #b8ffc6; padding: 0.8em; animation: mx-pop 0.3s ease both; }
+.mx-folders { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6em; }
+.mx-folder { display: flex; align-items: center; gap: 0.5em; padding: 0.45em 0.8em; border-radius: 0.9em; background: rgba(8, 18, 46, 0.55); border: 0.12em solid rgba(120, 190, 255, 0.35); font-size: 0.95em; }
+.mx-folder .mx-count { margin-left: auto; }
+.mx-reader { border-radius: 1em; background: #f4f7ff; color: #14264f; box-shadow: 0 0.3em 0.9em rgba(0, 10, 40, 0.4); animation: mx-slide 0.25s ease both; min-height: 11em; }
+.mx-reader-empty { display: grid; place-items: center; text-align: center; padding: 1em; font-size: 1.2em; color: #5a6fa0; background: rgba(244, 247, 255, 0.85); }
+.mx-reader-head { display: flex; align-items: center; gap: 0.7em; padding: 0.7em 0.9em; border-bottom: 0.1em solid #cdd9f5; }
+.mx-reader-from { font-size: 1.1em; font-weight: 900; }
+.mx-reader-subj { color: #6a7fb0; font-size: 0.95em; }
+.mx-reader-body { padding: 0.8em 0.9em; font-size: 1.1em; line-height: 1.4; }
+.mx-m5-btns { display: grid; gap: 0.5em; }
+.touch-ui .mx-mail { min-height: 44px; }
+@media (max-width: 720px) {
+  .mx-m5-grid { grid-template-columns: 1fr; }
+}

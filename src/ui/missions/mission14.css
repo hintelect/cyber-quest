@@ -1,0 +1,22 @@
+/* ---------- Stage 5: M14 search compass ---------- */
+.mx-m14-browser { border-radius: 1em; overflow: hidden; background: #f4f7ff; color: #14264f; border: 0.18em solid #8fc3ff; box-shadow: 0 0.4em 1em rgba(0, 10, 40, 0.45); }
+.mx-m14-bar { display: flex; align-items: center; gap: 0.7em; padding: 0.5em 0.8em; background: #dfe8fb; border-bottom: 0.1em solid #c3d3f2; }
+.mx-m14-dots { color: #9aa8c8; letter-spacing: 0.1em; font-size: 0.8em; }
+.mx-m14-search { flex: 1; min-width: 0; padding: 0.3em 1em; border-radius: 999px; background: #fff; border: 0.12em solid #b9c9ea; font-size: 1.15em; font-weight: 900; }
+.mx-m14-safe { font-size: 0.8em; color: #2a7a3a; white-space: nowrap; }
+.mx-m14-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5em; padding: 0.6em; }
+.mx-m14-res {
+  position: relative; display: flex; flex-direction: column; gap: 0.15em; align-items: flex-start; text-align: left; padding: 0.5em 0.8em; border-radius: 0.8em;
+  background: #fff; color: #14264f; border: 0.14em solid #d3def5; font: inherit; cursor: pointer; transition: background 0.15s ease, transform 0.12s ease;
+}
+.mx-m14-res:hover:not(:disabled) { background: #eef4ff; transform: translateY(-0.06em); }
+.mx-m14-res:disabled { cursor: default; }
+.mx-m14-url { display: flex; align-items: center; gap: 0.5em; font-size: 0.85em; color: #4a6a3a; font-weight: 800; }
+.mx-m14-adtag { font-size: 0.8em; padding: 0 0.45em; border: 0.1em solid #5a6fa0; border-radius: 0.3em; color: #44527a; background: #eef1fa; font-weight: 900; }
+.mx-m14-title { font-size: 1.05em; font-weight: 900; color: #1a4fc4; line-height: 1.2; }
+.mx-m14-snip { font-size: 0.85em; color: #4a5a80; font-weight: 700; line-height: 1.25; }
+.mx-m14-res-flag { background: #ffeaea; border-color: #f0414f; }
+.mx-m14-res-pick { background: #d6f7de; border-color: #4fd35f; box-shadow: 0 0 1em rgba(79, 211, 95, 0.55); }
+.mx-m14-label { margin-top: 0.15em; padding: 0.05em 0.6em; border-radius: 0.4em; background: #f0414f; color: #fff; font-size: 0.8em; font-weight: 900; animation: mx-pop 0.3s ease both; }
+.mx-m14-label-ok { background: #2fa13f; }
+.mx-m14-count { text-align: center; font-size: 1.1em; color: #ffd75a; }

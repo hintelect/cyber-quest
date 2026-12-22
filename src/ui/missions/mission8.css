@@ -1,0 +1,44 @@
+.mx-m8-grid { display: grid; grid-template-columns: 1fr 15em; gap: 1.2em; align-items: start; }
+.mx-m8-main { display: flex; flex-direction: column; gap: 0.7em; min-width: 0; }
+.mx-m8-opts { display: grid; gap: 0.55em; }
+.mx-opt-av { flex: none; width: 2.6em; height: 2.6em; border-radius: 50%; overflow: hidden; border: 0.12em solid rgba(255, 255, 255, 0.7); display: block; }
+.mx-opt-av svg, .mx-profile-av svg { width: 100%; height: 100%; display: block; }
+.mx-check {
+  position: relative; display: flex; align-items: center; gap: 0.8em; width: 100%; min-height: 3em; padding: 0.4em 1.1em 0.4em 0.7em; border-radius: 999px; cursor: pointer; color: #fff;
+  font: 900 1.15em/1.2 'Nunito', system-ui, sans-serif; background: linear-gradient(180deg, #4b9bff, #1f55c9);
+  border: 0; box-shadow: inset 0 0.12em 0.2em rgba(255, 255, 255, 0.4), inset 0 -0.22em 0.3em rgba(0, 0, 0, 0.25), 0 0.25em 0.6em rgba(0, 0, 0, 0.4);
+  text-shadow: 0 0.08em 0.15em rgba(0, 0, 0, 0.45); transition: transform 0.12s ease, filter 0.15s ease;
+}
+@media (hover: hover) {
+  .mx-check:hover { transform: translateY(-0.08em) scale(1.02); filter: brightness(1.1); }
+}
+.mx-check:focus-visible { outline: 0.2em solid #8fd6ff; outline-offset: 0.12em; }
+.mx-check-box { flex: none; width: 1.8em; height: 1.8em; border-radius: 0.4em; background: #fff; color: #14264f; display: grid; place-items: center; font-size: 1em; border: 0.1em solid rgba(0, 0, 0, 0.25); text-shadow: none; }
+.mx-check-ok { background: linear-gradient(180deg, #4fd35f, #228a34); outline: 0.2em solid #fff; }
+.mx-check-ok .mx-check-box { color: #228a34; }
+.mx-check-bad { background: linear-gradient(180deg, #f2615c, #c4202a); outline: 0.2em dashed rgba(255, 255, 255, 0.8); animation: mx-shake 0.4s ease; }
+.mx-check-bad .mx-check-box { color: #c4202a; }
+.mx-radio-box { border-radius: 50%; }
+.mx-req-label { font-size: 1.15em; font-weight: 900; color: #ffd75a; display: flex; align-items: center; gap: 0.4em; }
+.mx-req-star { color: #ff5a5a; font-size: 1.3em; line-height: 1; }
+.mx-req-tag { font-size: 0.8em; color: #ffb3b3; font-weight: 800; }
+.mx-req-opt { color: #cfe3ff; font-size: 1em; margin-top: 0.3em; }
+.mx-profile {
+  position: relative; border-radius: 1.1em; padding: 0.9em 0.9em 0.8em; background: #f4f7ff; color: #14264f; text-align: center;
+  border: 0.18em solid #8fc3ff; box-shadow: 0 0.3em 0.9em rgba(0, 10, 40, 0.4); transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.mx-profile-risk { border-color: #ff7b7b; box-shadow: 0 0 1em rgba(255, 90, 90, 0.5); }
+.mx-profile-safe { border-color: #4fd35f; box-shadow: 0 0 1.3em rgba(80, 230, 110, 0.7); animation: mx-pop 0.4s ease both; }
+.mx-profile-badge { display: inline-flex; align-items: center; gap: 0.4em; padding: 0.15em 0.8em 0.15em 0.4em; margin-bottom: 0.5em; border-radius: 999px; background: #3fc656; color: #fff; font-size: 0.95em; }
+.mx-profile-badge img { width: 1.6em; height: 1.6em; }
+.mx-profile-av { width: 6em; height: 6em; margin: 0 auto 0.4em; border-radius: 50%; overflow: hidden; border: 0.18em solid #fff; box-shadow: 0 0.2em 0.5em rgba(0, 10, 40, 0.35); }
+.mx-profile-nick { font-size: 1.15em; font-weight: 900; word-break: break-all; }
+.mx-profile-vis { font-size: 0.9em; color: #4a5f95; margin: 0.15em 0 0.5em; }
+.mx-profile-fields { list-style: none; margin: 0 0 0.6em; padding: 0; display: grid; gap: 0.2em; text-align: left; font-size: 0.9em; font-weight: 700; }
+.mx-pf-empty { color: #8a9bc4; }
+.mx-pf-bad { color: #c4202a; }
+.mx-profile-meter { color: #14264f; border-top: 0.1em solid #cdd9f5; padding-top: 0.5em; }
+.mx-profile-meter .mx-meter-seg { background: #cdd9f5; }
+@media (max-width: 720px) {
+  .mx-m8-grid { grid-template-columns: 1fr; }
+}

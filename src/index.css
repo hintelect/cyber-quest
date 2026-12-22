@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #8ec9ff;
+  font-family: 'Nunito', system-ui, sans-serif;
+  /* touch: no pull-to-refresh / rubber-band / double-tap zoom while playing */
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+canvas { touch-action: none; }
+
+/* ------------------------------------------------------------------ HUD kit (sizes in em; root size set on .hud) */
+.hud {
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-weight: 800;
+  color: #fff;
+  user-select: none;
+  -webkit-user-select: none;
+  /* safe-area insets (notch / rounded corners) for the HUD edges */
+  --sa-t: env(safe-area-inset-top, 0px);
+  --sa-r: env(safe-area-inset-right, 0px);
+  --sa-b: env(safe-area-inset-bottom, 0px);
+  --sa-l: env(safe-area-inset-left, 0px);
+}
+.hud * { box-sizing: border-box; }
+
+/* touch controls */
+@keyframes e-pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 18px rgba(70, 160, 255, 0.6), 0 5px 12px rgba(0, 0, 0, 0.4); }
+  50% { transform: scale(1.1); box-shadow: 0 0 30px rgba(120, 220, 255, 0.95), 0 5px 12px rgba(0, 0, 0, 0.4); }
+}
+.e-pulse { animation: e-pulse 0.9s ease-in-out infinite; }
+/* finger-sized targets for the dialogs / HUD buttons when touch controls are on */
+.touch-ui .hud-btn { min-height: 44px; }
+.hero-customizer { min-height: 22.5em; }
+.touch-ui .hero-swatches { width: 252px; }
+.touch-ui .swatch-row { gap: 8px; }
+/* 44 px hit area around a smaller visual circle */
+.touch-ui .swatch { position: relative; width: 44px; height: 44px; background: transparent !important; border: 0; box-shadow: none; transform: none; }
+.touch-ui .swatch::before {
+  content: ''; position: absolute; inset: 7px; border-radius: 999px; background: var(--c);
+  border: 0.16em solid rgba(255, 255, 255, 0.55); box-shadow: 0 0.1em 0.3em rgba(0, 0, 0, 0.4);
+}
+.touch-ui .swatch[aria-checked='true']::before { border-color: #fff; box-shadow: 0 0 0 3px #ffd75a, 0 0 12px 2px rgba(255, 210, 90, 0.95); }
+
+.hud-panel {
+  background: linear-gradient(180deg, rgba(26, 44, 86, 0.82), rgba(14, 26, 56, 0.86));
+  border: 0.14em solid rgba(120, 190, 255, 0.55);
+  border-radius: 1.1em;
+  box-shadow: 0 0 1.1em rgba(70, 160, 255, 0.35), inset 0 0 0.9em rgba(90, 170, 255, 0.12), 0 0.3em 0.8em rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(3px);
+}
+.hud-pill {
+  background: linear-gradient(180deg, rgba(30, 50, 96, 0.88), rgba(14, 26, 58, 0.9));
+  border: 0.12em solid rgba(120, 190, 255, 0.5);
+  border-radius: 999px;
+  box-shadow: 0 0 0.8em rgba(70, 160, 255, 0.3), 0 0.2em 0.5em rgba(0, 0, 0, 0.3);
+}
+.hud-text { text-shadow: 0 0.08em 0.15em rgba(0, 10, 40, 0.6); }
+
+.keycap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.75em;
+  height: 1.75em;
+  padding: 0 0.3em;
+  border-radius: 0.4em;
+  background: linear-gradient(180deg, #ffffff, #cfdcf2);
+  color: #1b2d57;
+  font-weight: 900;
+  font-size: 0.95em;
+  border-bottom: 0.2em solid #8ea5cf;
+  box-shadow: 0 0.12em 0.3em rgba(0, 0, 0, 0.35);
+  text-shadow: none;
+}
+
+.hud-btn {
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.12s ease, box-shadow 0.12s ease;
+}
+.hud-btn:hover { transform: translateY(-0.08em) scale(1.04); filter: brightness(1.12); }
+.hud-btn:active { transform: translateY(0.04em) scale(0.97); }
+.hud-btn:focus-visible { outline: 0.18em solid #8fd6ff; outline-offset: 0.12em; }
+
+.xp-fill {
+  background: linear-gradient(180deg, #7fe0ff 0%, #2d9bff 55%, #1a6df0 100%);
+  box-shadow: 0 0 0.7em rgba(80, 190, 255, 0.8), inset 0 0.12em 0.2em rgba(255, 255, 255, 0.5);
+  transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.title-banner {
+  background: linear-gradient(180deg, #2a4378 0%, #1a2c57 55%, #14224a 100%);
+  border: 0.16em solid #e7b94a;
+  border-radius: 0.9em;
+  box-shadow: 0 0 1.2em rgba(255, 200, 80, 0.35), 0 0.4em 0.9em rgba(0, 0, 0, 0.4), inset 0 0 0.8em rgba(120, 180, 255, 0.2);
+}
+.title-gold {
+  font-weight: 900;
+  background: linear-gradient(180deg, #fff0a8 0%, #ffc83d 55%, #f0961c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 0.03em rgba(90, 45, 0, 0.55);
+  filter: drop-shadow(0 0.08em 0.1em rgba(60, 30, 0, 0.7));
+}
+.ribbon {
+  background: linear-gradient(180deg, #32508c, #20376b);
+  border-top: 0.12em solid rgba(150, 205, 255, 0.5);
+  border-bottom: 0.12em solid rgba(8, 18, 50, 0.7);
+  clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%);
+  filter: drop-shadow(0 0.3em 0.4em rgba(0, 0, 0, 0.35));
+}
+
+.stage-btn {
+  background: linear-gradient(180deg, rgba(38, 62, 118, 0.9), rgba(16, 30, 66, 0.92));
+  border: 0.14em solid rgba(130, 200, 255, 0.65);
+  border-radius: 1em;
+  box-shadow: 0 0 1em rgba(70, 160, 255, 0.35), 0 0.3em 0.7em rgba(0, 0, 0, 0.35);
+}
+
+/* modal / toast / prompt */
+@keyframes pop-in { from { opacity: 0; transform: translateY(0.6em) scale(0.92); } to { opacity: 1; transform: none; } }
+@keyframes toast-in { 0% { opacity: 0; transform: translateY(-0.8em) scale(0.92); } 12% { opacity: 1; transform: none; } 88% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-0.5em); } }
+@keyframes prompt-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-0.25em); } }
+.anim-pop { animation: pop-in 0.22s cubic-bezier(0.2, 1.3, 0.4, 1) both; }
+.anim-toast { animation: toast-in 2.5s ease both; }
+.anim-prompt { animation: pop-in 0.18s ease both; }
+
+/* robot speech bubble (drei <Html>): the wrapper's bottom-centre sits on the anchor above the robot's head.
+   Positioning lives on the wrapper so the pop-in animation on the bubble can't override it. */
+.robot-bubble-anchor {
+  width: 15em;
+  transform: translate(-50%, calc(-100% - 0.7em));
+  font: 800 15px/1.25 'Nunito', system-ui, sans-serif;
+  pointer-events: none;
+}
+.robot-bubble {
+  position: relative;
+  padding: 0.7em 1em;
+  background: #fff;
+  color: #14264f;
+  border-radius: 1.2em;
+  font: inherit;
+  text-align: center;
+  box-shadow: 0 0.3em 1em rgba(0, 20, 60, 0.35);
+  animation: pop-in 0.25s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+  pointer-events: none;
+}
+.robot-bubble-tail {
+  position: absolute;
+  left: calc(50% - 0.6em);
+  bottom: -0.55em;
+  width: 1.2em;
+  height: 1.2em;
+  background: #fff;
+  transform: rotate(45deg) skew(8deg, 8deg);
+  border-radius: 0 0 0.3em 0;
+}
+
+/* HUD avatar (opens the hero picker) */
+.avatar-btn { cursor: pointer; transition: transform 0.12s ease, filter 0.12s ease; }
+.avatar-btn:hover { transform: scale(1.06); filter: brightness(1.1) drop-shadow(0 0 0.7em rgba(120, 210, 255, 0.95)); }
+.avatar-btn:active { transform: scale(0.97); }
+.avatar-btn:focus-visible { outline: 0.18em solid #8fd6ff; outline-offset: 0.12em; border-radius: 999px; }
+
+/* hero cards */
+.hero-card {
+  position: relative;
+  cursor: pointer;
+  border-radius: 1.2em;
+  border: 0.2em solid rgba(130, 190, 255, 0.4);
+  background: linear-gradient(180deg, rgba(40, 66, 124, 0.85), rgba(14, 26, 58, 0.92));
+  box-shadow: 0 0.3em 0.8em rgba(0, 0, 0, 0.35);
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+.hero-card:hover { transform: translateY(-0.12em) scale(1.02); }
+.hero-card[aria-checked='true'] {
+  border-color: #ffd75a;
+  box-shadow: 0 0 1.4em rgba(255, 210, 90, 0.85), inset 0 0 1em rgba(255, 220, 120, 0.22), 0 0.3em 0.8em rgba(0, 0, 0, 0.35);
+}
+.hero-card:focus-visible { outline: 0.18em solid #8fd6ff; outline-offset: 0.15em; }
+
+/* colour swatches + big hero preview */
+.swatch {
+  width: 1.9em;
+  height: 1.9em;
+  border-radius: 999px;
+  border: 0.16em solid rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  box-shadow: 0 0.1em 0.3em rgba(0, 0, 0, 0.4);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.swatch:hover { transform: scale(1.12); }
+.swatch[aria-checked='true'] {
+  border-color: #fff;
+  transform: scale(1.1);
+  box-shadow: 0 0 0 0.16em #ffd75a, 0 0 0.9em 0.15em rgba(255, 210, 90, 0.95);
+}
+.swatch:focus-visible { outline: 0.18em solid #8fd6ff; outline-offset: 0.15em; }
+.hero-big {
+  background: radial-gradient(ellipse at 50% 35%, rgba(70, 110, 190, 0.55), rgba(14, 26, 58, 0.9));
+  border: 0.2em solid rgba(130, 190, 255, 0.4);
+  box-shadow: inset 0 0 1.2em rgba(90, 170, 255, 0.2), 0 0.3em 0.8em rgba(0, 0, 0, 0.35);
+}

@@ -1,0 +1,62 @@
+/* ---- mission 11 (stage 4 / mission 1): изскачащите прозорци ---- */
+.mx-m11-win { border-radius: 1em; overflow: hidden; border: 0.18em solid #8fc3ff; box-shadow: 0 0.3em 0.9em rgba(0, 10, 40, 0.4); }
+.mx-m11-bar { display: flex; align-items: center; gap: 0.4em; padding: 0.4em 0.8em; background: linear-gradient(180deg, #dfe4f2, #b9c2dc); color: #2a3558; font-size: 0.95em; }
+.mx-m11-bar i { width: 0.85em; height: 0.85em; border-radius: 50%; display: inline-block; }
+.mx-m11-bar span { margin-left: 0.6em; font-weight: 900; }
+.mx-m11-scene { position: relative; height: 24em; overflow: hidden; background: radial-gradient(ellipse at 50% 110%, #3a2a8a, #0d1440 70%); }
+.mx-m11-hud { position: absolute; left: 0.8em; top: 0.6em; font-size: 0.95em; color: #cfe3ff; opacity: 0.8; }
+.mx-m11-hero { position: absolute; left: 46%; bottom: 1.2em; font-size: 4.2em; line-height: 1; animation: mx-bob 2.4s ease-in-out infinite; }
+.mx-m11-star { position: absolute; right: 1em; bottom: 1em; font-size: 1.6em; opacity: 0.6; }
+.mx-m11-pop {
+  position: absolute; width: 15.5em; border-radius: 0.8em; overflow: hidden; background: #f4f6fb; color: #1c2547;
+  border: 0.14em solid #8a93ad; box-shadow: 0 0.5em 1.2em rgba(0, 0, 0, 0.55); animation: mx-pop 0.3s cubic-bezier(0.2, 1.25, 0.4, 1) both;
+}
+.mx-m11-ptitle { display: flex; align-items: center; justify-content: space-between; gap: 0.4em; padding: 0.3em 0.5em; background: linear-gradient(180deg, #e4e8f4, #c2c9de); font-size: 0.85em; }
+.mx-m11-ptitle span { font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mx-m11-x {
+  flex: none; border: 0.1em solid #7a849f; border-radius: 0.4em; background: #fff; color: #333b57; cursor: pointer;
+  font: 900 0.85em/1 'Nunito', system-ui, sans-serif; padding: 0.3em 0.55em; transition: background 0.12s ease, color 0.12s ease;
+}
+.mx-m11-x:hover:not(:disabled) { background: #ffd0d2; color: #a3141f; border-color: #c4202a; }
+.mx-m11-x:focus-visible, .mx-m11-big:focus-visible, .mx-m11-decoy:focus-visible, .mx-m11-clean:focus-visible, .mx-m11-safe:focus-visible { outline: 0.2em solid #8fd6ff; outline-offset: 0.1em; }
+.mx-m11-img { position: relative; height: 5.2em; display: grid; place-items: center; }
+.mx-m11-emoji { font-size: 3.2em; line-height: 1; filter: drop-shadow(0 0.1em 0.2em rgba(0, 0, 0, 0.4)); }
+.mx-m11-decoy {
+  position: absolute; right: 0.35em; top: 0.35em; width: 1.5em; height: 1.5em; border-radius: 50%; border: 0.08em solid rgba(255, 255, 255, 0.8);
+  background: rgba(0, 0, 0, 0.55); color: #fff; font: 900 0.9em/1 'Nunito', sans-serif; cursor: pointer; display: grid; place-items: center; padding: 0;
+}
+.mx-m11-ptext { padding: 0.4em 0.7em 0.2em; font-size: 0.95em; font-weight: 900; text-align: center; line-height: 1.2; }
+.mx-m11-big {
+  display: block; width: calc(100% - 1.2em); margin: 0.2em 0.6em 0.6em; border: 0; border-radius: 0.6em; padding: 0.55em 0.4em; cursor: pointer; color: #fff;
+  font: 900 1.15em/1.1 'Nunito', system-ui, sans-serif; background: linear-gradient(180deg, #4fd35f, #228a34); text-shadow: 0 0.08em 0.15em rgba(0, 0, 0, 0.45);
+  box-shadow: 0 0.15em 0.4em rgba(0, 0, 0, 0.35); animation: mx-pulse 1s ease-in-out infinite;
+}
+@keyframes mx-m11-out { to { opacity: 0; transform: scale(0.2) rotate(8deg); } }
+.mx-m11-out { animation: mx-m11-out 0.38s ease-in both !important; pointer-events: none; }
+@keyframes mx-m11-poof { 0% { opacity: 0.9; transform: scale(0.4); } 100% { opacity: 0; transform: scale(2.6) translateY(-1em); } }
+.mx-m11-poof { position: absolute; font-size: 3em; z-index: 40; pointer-events: none; animation: mx-m11-poof 0.6s ease-out both; }
+.mx-m11-banner {
+  position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); z-index: 50; padding: 0.5em 1.4em; border-radius: 999px; white-space: nowrap;
+  background: linear-gradient(180deg, #ffd75a, #f0961c); color: #4a2a00; font-size: 1.6em; font-weight: 900; animation: mx-pop 0.3s ease both; box-shadow: 0 0.3em 0.8em rgba(0, 0, 0, 0.5);
+}
+.mx-m11-alert {
+  position: absolute; inset: 0; z-index: 30; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4em; padding: 0.8em; text-align: center;
+  background: repeating-linear-gradient(45deg, #5a0b14, #5a0b14 1em, #480810 1em, #480810 2em); border: 0.3em solid #ff3b48; animation: mx-pop 0.3s ease both;
+}
+.mx-m11-alert-ico { font-size: 2.6em; line-height: 1; animation: mx-pulse 0.7s ease-in-out infinite; }
+.mx-m11-alert-title { font-size: 1.6em; font-weight: 900; color: #ffd0d2; }
+.mx-m11-alert-sub { font-size: 1.7em; font-weight: 900; color: #ff5a5a; text-shadow: 0 0 0.5em rgba(255, 60, 80, 0.7); }
+.mx-m11-scan { width: 60%; height: 0.8em; border-radius: 999px; background: rgba(0, 0, 0, 0.45); overflow: hidden; border: 0.1em solid #ff7b7b; }
+.mx-m11-scan i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #ff3b48, #ff9a3c); }
+.mx-m11-alert-btns { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1em; margin-top: 0.4em; }
+.mx-m11-clean {
+  border: 0; border-radius: 0.7em; padding: 0.7em 1.6em; cursor: pointer; color: #fff; font: 900 1.6em/1.1 'Nunito', system-ui, sans-serif;
+  background: linear-gradient(180deg, #f2615c, #c4202a); box-shadow: 0 0.2em 0.6em rgba(0, 0, 0, 0.5); animation: mx-pulse 0.8s ease-in-out infinite;
+}
+.mx-m11-safe {
+  border: 0.12em solid rgba(255, 255, 255, 0.6); border-radius: 0.7em; padding: 0.5em 1.1em; cursor: pointer; color: #fff; font: 900 1.05em/1.1 'Nunito', system-ui, sans-serif;
+  background: linear-gradient(180deg, #4b6cb0, #2a417c);
+}
+.mx-m11-clean:disabled, .mx-m11-safe:disabled { cursor: default; opacity: 0.45; animation: none; }
+.mx-m11-calm { position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.5em; color: #b8ffc6; z-index: 5; }
+.mx-m11-below { display: flex; flex-direction: column; gap: 0.7em; margin-top: 0.8em; min-height: 6.5em; }

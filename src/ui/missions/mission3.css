@@ -1,0 +1,5 @@
+.mx-m3-scene { display: grid; grid-template-columns: 11em 1fr; gap: 1em; align-items: center; margin-bottom: 0.7em; }
+@media (max-width: 720px) {
+  .mx-m3-scene { grid-template-columns: 1fr; }
+  .mx-scammer { flex-direction: row; justify-content: center; }
+}

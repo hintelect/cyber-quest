@@ -1,0 +1,28 @@
+/* ---------- Stage 5: M15 lifeguard ---------- */
+.mx-bubble { background: #fff; border-radius: 1em 1em 1em 0.25em; padding: 0.75em 0.95em; font-size: 1.1em; line-height: 1.75; box-shadow: 0 0.15em 0.4em rgba(20, 38, 79, 0.2); font-weight: 800; white-space: pre-wrap; }
+.mx-m15-body, .mx-m16-body { display: flex; flex-direction: column; gap: 0.7em; }
+.mx-m15-scene { display: grid; grid-template-columns: 8em 1fr; gap: 1em; align-items: start; }
+.mx-m15-guard { display: flex; flex-direction: column; align-items: center; }
+.mx-m15-guard-svg { width: 8em; height: auto; filter: drop-shadow(0 0.3em 0.4em rgba(0, 0, 0, 0.4)); animation: mx-bob 2.6s ease-in-out infinite; }
+.mx-m15-main { display: flex; flex-direction: column; gap: 0.6em; min-width: 0; align-items: stretch; }
+.mx-m15-device { max-width: 24em; margin: 0 auto; }
+.mx-m15-device .mx-phone-screen { min-height: 9em; }
+.mx-m15-screen { padding: 0.7em 0.8em 0.9em; display: flex; flex-direction: column; gap: 0.3em; }
+.mx-m15-video { position: relative; height: 7em; border-radius: 0.8em; display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, #6a3d9a, #1d1030); overflow: hidden; }
+.mx-m15-monster { font-size: 4em; line-height: 1; filter: drop-shadow(0 0.1em 0.2em rgba(0, 0, 0, 0.5)); }
+.mx-m15-react { position: absolute; right: 0.6em; top: 0.4em; font-size: 2em; animation: mx-bob 1.2s ease-in-out infinite; }
+.mx-m15-autoplay { position: absolute; left: 0.6em; bottom: 0.4em; font-size: 0.8em; padding: 0.1em 0.6em; border-radius: 0.5em; background: rgba(0, 0, 0, 0.55); color: #fff; }
+.mx-m15-progress { height: 0.4em; border-radius: 99px; background: #c3d3f2; overflow: hidden; }
+.mx-m15-progress i { display: block; width: 35%; height: 100%; background: #e5454c; }
+.mx-m15-drawing { font-size: 2.6em; text-align: center; padding: 0.15em; border-radius: 0.6em; background: #fff9e0; border: 0.1em dashed #e3c76a; line-height: 1.2; }
+.mx-m15-comment { background: #fff; padding: 0.3em 0.7em; border-radius: 0.8em; font-size: 1.05em; box-shadow: 0 0.1em 0.3em rgba(20, 38, 79, 0.2); }
+.mx-m15-comment b { color: #6a7fb0; font-size: 0.8em; margin-right: 0.4em; }
+.mx-m15-who { display: flex; align-items: center; gap: 0.5em; font-weight: 900; }
+.mx-m15-avatar { font-size: 1.6em; width: 1.6em; height: 1.6em; border-radius: 50%; background: #d7e6ff; display: grid; place-items: center; }
+.mx-m15-final { display: flex; flex-direction: column; align-items: center; gap: 0.9em; padding: 0.5em 0 0; }
+.mx-m15-card {
+  text-align: center; padding: 1em 1.6em; border-radius: 1.2em; font-size: 1.3em; font-weight: 900; line-height: 1.35;
+  background: linear-gradient(180deg, rgba(36, 70, 150, 0.9), rgba(18, 36, 90, 0.95)); border: 0.18em solid #4fb6ff; box-shadow: 0 0 1.3em rgba(70, 170, 255, 0.55);
+}
+.mx-m15-final .mx-tip { align-self: stretch; }
+.mx-m15-final .mx-actions { align-self: flex-end; }

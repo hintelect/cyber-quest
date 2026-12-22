@@ -1,0 +1,83 @@
+/* ---- mission 13: истинският сайт ---- */
+.mx-m13-body { display: flex; flex-direction: column; gap: 0.7em; }
+.mx-m13-pages { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; }
+.mx-m13-col { min-width: 0; }
+.mx-m13-tag { display: inline-block; padding: 0.15em 0.9em; border-radius: 999px 999px 0 0; font-size: 1.05em; font-weight: 900; border: 0.1em solid rgba(255, 255, 255, 0.5); border-bottom: 0; background: #2d6fe0; }
+.mx-m13-browser { position: relative; border-radius: 0 0.8em 0.8em 0.8em; border: 0.16em solid #8fc3ff; background: #fff; color: #1c2547; }
+.mx-m13-url { display: flex; align-items: center; gap: 0.4em; padding: 0.35em 0.6em; min-height: 3.4em; background: #dfe4f2; font-size: 0.95em; border-radius: 0 0.6em 0 0; }
+.mx-m13-lockbtn { flex: none; border: 0.1em solid #aab4d0; border-radius: 0.5em; background: #fff; cursor: pointer; padding: 0.15em 0.4em; font: 800 1em/1.2 'Nunito', system-ui, sans-serif; color: #1c2547; white-space: nowrap; }
+.mx-m13-lockbtn:hover { background: #fff6cf; }
+.mx-m13-lockbtn:focus-visible { outline: 0.2em solid #8fd6ff; outline-offset: 0.1em; }
+.mx-m13-urltext { flex: 1; min-width: 0; background: #fff; padding: 0.2em 0.6em; border-radius: 0.5em; font: 700 0.95em/1.25 ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.mx-m13-page { padding: 0.6em 0.7em 0.8em; background: #f7f9ff; display: flex; flex-direction: column; gap: 0.5em; font-size: 0.95em; border-radius: 0 0 0.6em 0.6em; }
+.mx-m13-prod { display: flex; align-items: center; gap: 0.6em; }
+.mx-m13-prod-img { font-size: 2.6em; line-height: 1; }
+.mx-m13-prod-name { font-weight: 900; font-size: 1.1em; }
+.mx-m13-price { font-weight: 900; font-size: 1.15em; color: #2a7a3a; }
+.mx-m13-rev { font-size: 0.9em; padding: 0.15em 0; border-bottom: 0.08em solid #dde3f2; }
+.mx-m13-stars { color: #f0a81c; letter-spacing: 0.05em; }
+.mx-m13-cert {
+  position: absolute; left: 0.5em; top: 3.3em; z-index: 5; width: 17em; max-width: 92%; padding: 0.7em 0.9em; border-radius: 0.8em; background: #fff; color: #1c2547;
+  border: 0.14em solid #8a93ad; box-shadow: 0 0.4em 1.2em rgba(0, 0, 0, 0.45); animation: mx-pop 0.22s ease both;
+}
+.mx-m13-cert-ok { font-weight: 900; color: #1b6a2a; }
+.mx-m13-cert-bad { font-weight: 900; color: #b3261e; }
+.mx-m13-cert-for { margin-top: 0.4em; font-size: 0.85em; color: #5a6fa0; }
+.mx-m13-cert-dom { display: inline-block; margin-top: 0.1em; font: 800 1.05em/1.2 ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.mx-m13-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.8em; margin-top: 0.6em; }
+.mx-m13-picks { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8em; }
+.mx-m13-lesson { text-align: center; padding: 1.2em 1em; margin: 0.4em 0 0.8em; border-radius: 1.2em; background: linear-gradient(180deg, rgba(36, 70, 150, 0.9), rgba(18, 36, 90, 0.95)); border: 0.18em solid #ffd75a; }
+.mx-m13-lesson-ico { font-size: 3.2em; line-height: 1; }
+.mx-m13-lesson-text { margin-top: 0.4em; font-size: 1.5em; font-weight: 900; line-height: 1.3; }
+.mx-m13-card { }
+.mx-m13-chat { border-radius: 0 0.8em 0.8em 0.8em; border: 0.16em solid #8fc3ff; overflow: hidden; background: #f1ecfa; color: #1c2547; }
+.mx-m13-chat-head { display: flex; align-items: center; gap: 0.5em; padding: 0.5em 0.7em; background: linear-gradient(180deg, #7b4fc9, #5e37a8); color: #fff; }
+.mx-m13-chat-back { font-size: 1.6em; line-height: 1; }
+.mx-m13-chat-av { flex: none; width: 2.5em; height: 2.5em; border-radius: 50%; display: grid; place-items: center; background: #ffd9a8; font-size: 1.3em; }
+.mx-m13-chat-name { font-weight: 900; font-size: 1.1em; }
+.mx-m13-chat-num { font: 700 0.85em/1.25 ui-monospace, Menlo, Consolas, monospace; color: #e8dcff; overflow-wrap: anywhere; }
+.mx-m13-chat-log { display: flex; flex-direction: column; gap: 0.4em; padding: 0.7em; min-height: 13em; }
+.mx-m13-chat-banner { align-self: center; padding: 0.15em 0.9em; border-radius: 999px; background: #ffe9b0; color: #6b4a00; font-size: 0.85em; }
+.mx-m13-bub { max-width: 88%; padding: 0.45em 0.8em; border-radius: 1em; font-size: 0.95em; line-height: 1.25; }
+.mx-m13-bub-them { align-self: flex-start; background: #fff; border-bottom-left-radius: 0.25em; }
+.mx-m13-bub-me { align-self: flex-end; background: #cdb8f5; border-bottom-right-radius: 0.25em; }
+.mx-m13-bub-link { margin-top: 0.3em; color: #2d4a9e; text-decoration: underline; font: 700 0.9em/1.25 ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.mx-m13-who { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5em; }
+.mx-m13-who .mx-ans { min-height: 2.6em; font-size: 1em; }
+.mx-m13-compact .mx-m13-pages { zoom: 0.85; }
+.mx-m13-compact .mx-m13-urltext, .mx-m13-compact .mx-m13-mail-addr, .mx-m13-compact .mx-m13-chat-num, .mx-m13-compact .mx-m13-bub-link { font-size: 1.15em; }
+.mx-m13-compact .mx-m13-rev, .mx-m13-compact .mx-m13-strip-sub { display: none; }
+.mx-m13-compact .mx-m13-chat-log { min-height: 0; }
+.mx-m13-compact { gap: 0.5em; }
+@media (max-width: 640px) {
+  .mx-m13-pages, .mx-m13-picks, .mx-m13-who { grid-template-columns: 1fr; }
+  .mx-m13-bar { flex-direction: column; align-items: stretch; }
+}
+
+.mx-m13-glow { outline: 0.18em solid rgba(255, 179, 0, 0.8); outline-offset: 0.1em; animation: mx-m13-glow 1.4s ease-in-out infinite; }
+@keyframes mx-m13-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 179, 0, 0.0); } 50% { box-shadow: 0 0 0.9em 0.15em rgba(255, 179, 0, 0.75); } }
+
+.mx-m13-solo-wrap { max-width: 26em; width: 100%; margin: 0 auto; }
+.mx-m13-single { border-radius: 0.8em; }
+.mx-m13-compact .mx-m13-single .mx-m13-chat-log { min-height: 0; }
+
+
+.mx-m18-sender { font-size: 0.8em; color: #6a7fb0; font-weight: 900; margin-bottom: 0.1em; }
+.mx-m18-popstage { padding: 0.8em; background: linear-gradient(180deg, #cfd6ea, #aab4d0); border-radius: 0 0 0.6em 0.6em; min-height: 13em; display: grid; place-items: center; }
+.mx-m18-pop { width: 92%; padding: 0.7em 0.8em 0.9em; border-radius: 0.8em; text-align: center; background: #fff; color: #1c2547; border: 0.2em solid #e03a3a; box-shadow: 0 0.4em 1em rgba(0, 0, 0, 0.35); display: flex; flex-direction: column; gap: 0.5em; }
+.mx-m18-pop-title { font-size: 1.25em; font-weight: 900; color: #c4202a; }
+.mx-m18-pop-text { font-size: 0.95em; line-height: 1.3; }
+.mx-m18-pop-btn { display: block; padding: 0.5em; border-radius: 0.5em; background: linear-gradient(180deg, #f2615c, #c4202a); color: #fff; font-weight: 900; }
+.mx-m18-trade-head { padding: 0.5em 0.8em; background: #2f2a5e; color: #fff; font-weight: 900; font-size: 1.05em; border-radius: 0 0.6em 0 0; }
+.mx-m18-trade { padding: 0.7em; background: #f1ecfa; display: flex; flex-direction: column; gap: 0.6em; border-radius: 0 0 0.6em 0.6em; }
+.mx-m18-trade-who { display: flex; align-items: center; gap: 0.6em; }
+.mx-m18-trade-note { font-size: 0.85em; color: #6b4a00; background: #ffe9b0; display: inline-block; padding: 0.05em 0.6em; border-radius: 999px; }
+.mx-m18-trade-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6em; }
+.mx-m18-slot { text-align: center; padding: 0.5em; border-radius: 0.7em; background: #fff; font-weight: 800; font-size: 0.95em; border: 0.1em solid #cdb8f5; }
+.mx-m18-slot-cap { font-size: 0.8em; color: #6a7fb0; }
+.mx-m18-slot-ico { font-size: 2.2em; line-height: 1.1; }
+
+/* narrow screens */
+@media (max-width: 700px) {
+  .mx-m13-picks { grid-template-columns: 1fr; }
+}

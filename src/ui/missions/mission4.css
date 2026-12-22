@@ -1,0 +1,31 @@
+/* mission 4 (the phone, avatar and question styles live in missions.css) */
+.mx-m4-grid { display: grid; grid-template-columns: 22em 1fr; gap: 1.2em; align-items: start; }
+.mx-m4-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7em; }
+.mx-m4-btns .mx-ans { white-space: nowrap; padding-right: 0.9em; font-size: 1.05em; }
+.mx-bubble { background: #fff; border-radius: 1em 1em 1em 0.25em; padding: 0.75em 0.95em; font-size: 1.1em; line-height: 1.75; box-shadow: 0 0.15em 0.4em rgba(20, 38, 79, 0.2); font-weight: 800; white-space: pre-wrap; }
+.mx-seg {
+  position: relative; display: inline; border: 0; border-bottom: 0.14em dashed #c58a00; background: rgba(255, 205, 70, 0.32); color: inherit;
+  font: inherit; padding: 0 0.15em; border-radius: 0.3em; cursor: pointer; transition: background 0.15s ease;
+}
+.mx-seg:hover:not(:disabled) { background: rgba(255, 205, 70, 0.6); }
+.mx-seg:focus-visible { outline: 0.2em solid #2d6fe0; }
+.mx-seg:disabled { cursor: default; }
+.mx-seg-flag { background: #ffd3d3 !important; color: #a3141f; border-bottom: 0.14em solid #e03a3a; }
+.mx-seg-ok { background: transparent !important; border-bottom: 0.14em solid #7fa08a; opacity: 0.7; }
+.mx-seg-link { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.95em; background: #dbe7ff; padding: 0.05em 0.4em; border-radius: 0.5em; }
+@media (hover: hover) {
+  .mx-seg-flag::after {
+    content: attr(data-why); position: absolute; left: 50%; bottom: calc(100% + 0.5em); transform: translateX(-50%); z-index: 5; width: 14em;
+    background: #a3141f; color: #fff; padding: 0.4em 0.7em; border-radius: 0.7em; font-size: 0.8em; line-height: 1.3; font-weight: 800; text-align: left;
+    opacity: 0; pointer-events: none; transition: opacity 0.15s ease; white-space: normal;
+  }
+  .mx-seg-flag:hover::after, .mx-seg-flag:focus-visible::after { opacity: 1; }
+}
+.mx-hint { font-size: 0.95em; color: #ffe9b0; margin-bottom: 0.3em; animation: mx-pop 0.25s ease both; }
+.mx-whylist { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3em; font-size: 0.95em; font-weight: 700; color: #ffd3d3; }
+.mx-whylist span { color: #ff7b7b; }
+.mx-whylist b { color: #fff; }
+.touch-ui .mx-seg { min-height: 44px; }
+@media (max-width: 720px) {
+  .mx-m4-grid { grid-template-columns: 1fr; }
+}

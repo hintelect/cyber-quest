@@ -1,0 +1,18 @@
+{
+  "name": "Cyber Quest",
+  "short_name": "Cyber Quest",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "lang": "bg",
+  "dir": "ltr",
+  "theme_color": "#1a2c57",
+  "background_color": "#14224a",
+  "description": "Приключенска игра, в която децата учат как да са в безопасност онлайн.",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

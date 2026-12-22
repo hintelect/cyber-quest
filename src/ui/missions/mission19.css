@@ -1,0 +1,55 @@
+/* timer pill spacing in header handled by .mx-timer; boss arena */
+.mx-m19-arena { display: grid; grid-template-columns: 14em 1fr; gap: 1em; align-items: center; }
+.mx-m19-boss { display: flex; flex-direction: column; align-items: center; gap: 0.5em; }
+.mx-m19-hp { display: flex; align-items: center; gap: 0.15em; padding: 0.2em 0.7em; border-radius: 999px; background: rgba(10, 20, 50, 0.7); border: 0.12em solid rgba(255, 120, 160, 0.7); }
+.mx-m19-hp-name { font-size: 0.95em; color: #ffb3d1; margin-right: 0.3em; }
+.mx-m19-heart { font-size: 1.3em; line-height: 1; transition: transform 0.2s ease; }
+.mx-m19-heart-on { animation: mx-pulse 1.6s ease-in-out infinite; }
+.mx-m19-heart-off { opacity: 0.75; }
+.mx-m19-glitchwrap { width: 11em; }
+.mx-glitch { width: 100%; height: auto; display: block; overflow: visible; filter: drop-shadow(0 0 0.6em rgba(190, 80, 255, 0.7)); }
+.mx-glitch-body { animation: mx-glitch-jit 1.1s steps(1, end) infinite; transform-box: fill-box; }
+.mx-glitch-defeated .mx-glitch-body { animation: mx-glitch-fade 1.8s steps(6, end) infinite; transform-origin: center; }
+.mx-glitch-defeated .mx-glitch-dizzy { animation: mx-glitch-spin 1.2s linear infinite; transform-box: fill-box; transform-origin: center; }
+.mx-glitch-defeated > rect { animation: mx-glitch-drift 1.8s ease-out infinite; }
+.mx-glitch-defeated > rect:nth-of-type(odd) { --dx: -22px; }
+.mx-glitch-defeated > rect:nth-of-type(even) { --dx: 24px; }
+.mx-glitch-o { animation: mx-glitch-wob 0.5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+.mx-glitch-slice { animation: mx-glitch-slice 1.7s steps(1, end) infinite; }
+.mx-glitch-s2 { animation-delay: -0.6s; animation-duration: 2.3s; }
+.mx-glitch-defeated .mx-glitch-slice { display: none; }
+.mx-glitch-pupils { animation: mx-glitch-look 3.2s ease-in-out infinite; }
+.mx-glitch-hit { animation: mx-glitch-angry 0.9s steps(1, end); }
+.mx-glitch-hit .mx-glitch-body { animation: mx-glitch-rage 0.15s linear 3; }
+.mx-glitch-redflash { opacity: 0; animation: mx-glitch-redflash 0.9s ease-out; }
+.mx-glitch-heal { filter: drop-shadow(0 0 0.9em rgba(120, 255, 140, 0.9)); }
+.mx-m19-hit { animation: mx-shake 0.5s ease 2; }
+@keyframes mx-glitch-jit { 0% { transform: translate(0, 0); } 15% { transform: translate(3px, -2px); } 30% { transform: translate(-3px, 1px); } 45% { transform: translate(0, 0); } 60% { transform: translate(2px, 2px); } 75% { transform: translate(-2px, -1px); } 100% { transform: translate(0, 0); } }
+@keyframes mx-glitch-slice { 0% { transform: translateX(0); } 20% { transform: translateX(14px); } 40% { transform: translateX(-10px); } 60% { transform: translateX(6px); } 80% { transform: translateX(-16px); } 100% { transform: translateX(0); } }
+@keyframes mx-glitch-look { 0%, 100% { transform: translateX(0); } 30% { transform: translateX(-4px); } 60% { transform: translateX(4px); } }
+@keyframes mx-glitch-angry { 0% { filter: drop-shadow(0 0 1em rgba(255, 40, 40, 0.95)) brightness(1.15); } 15% { filter: none; } 30% { filter: drop-shadow(0 0 1em rgba(255, 40, 40, 0.95)) brightness(1.15); } 45% { filter: none; } 60% { filter: drop-shadow(0 0 1em rgba(255, 40, 40, 0.95)) brightness(1.15); } 80% { filter: none; } 100% { filter: none; } }
+@keyframes mx-glitch-redflash { 0% { opacity: 0; } 20% { opacity: 0.55; } 45% { opacity: 0.15; } 70% { opacity: 0.45; } 100% { opacity: 0; } }
+@keyframes mx-glitch-rage { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(3px, 0); } 75% { transform: translate(-3px, 0); } }
+.mx-m19-attack { border-radius: 1.2em; padding: 0.9em 1.1em; background: linear-gradient(180deg, rgba(70, 36, 120, 0.9), rgba(30, 18, 70, 0.95)); border: 0.18em solid #d36bff; box-shadow: 0 0 1.3em rgba(190, 90, 255, 0.45); }
+.mx-m19-scene { margin-top: 0.6em; }
+.mx-m19-bub { background: #fff; color: #1c2547; border-radius: 1em 1em 1em 0.25em; padding: 0.55em 0.9em; font-size: 1.1em; line-height: 1.3; }
+.mx-m19-pop-title { font-size: 1.25em; font-weight: 900; color: #c4202a; }
+.mx-m19-pop-btn { display: block; padding: 0.5em; border-radius: 0.5em; background: linear-gradient(180deg, #f2615c, #c4202a); color: #fff; font-weight: 900; }
+.mx-m19-pop { background: #fff; color: #1c2547; border: 0.2em solid #e03a3a; border-radius: 0.8em; padding: 0.6em 0.9em; text-align: center; display: flex; flex-direction: column; gap: 0.4em; max-width: 24em; margin: 0 auto; }
+.mx-m19-victory { display: grid; grid-template-columns: 14em 1fr; gap: 1em; align-items: center; justify-items: center; margin: 0.4em 0 0.8em; }
+.mx-m19-vspeech { font-size: 1.5em; }
+.mx-m19-hp-win { justify-content: center; }
+@media (max-width: 720px) {
+  .mx-m19-arena, .mx-m19-victory { grid-template-columns: 1fr; }
+}
+
+@keyframes mx-glitch-fade { 0% { opacity: 1; transform: scale(1); } 40% { opacity: 0.55; } 55% { opacity: 1; } 75% { opacity: 0.4; transform: scale(0.94); } 100% { opacity: 0.85; transform: scale(0.96); } }
+@keyframes mx-glitch-spin { to { transform: rotate(360deg); } }
+@keyframes mx-glitch-drift { 0% { transform: translate(0, 0); opacity: 1; } 100% { transform: translate(var(--dx, 20px), -34px); opacity: 0; } }
+@keyframes mx-glitch-wob { from { transform: scale(0.85); } to { transform: scale(1.15); } }
+@media (prefers-reduced-motion: reduce) {
+  .mx-glitch-defeated .mx-glitch-body, .mx-glitch-defeated .mx-glitch-dizzy, .mx-glitch-defeated > rect, .mx-glitch-o { animation: none; }
+  .mx-glitch-defeated > rect { opacity: 0.5; }
+  .mx-glitch-hit, .mx-glitch-hit .mx-glitch-body, .mx-glitch-redflash { animation: none; }
+  .mx-glitch-hit .mx-glitch-redflash { opacity: 0.35; }
+}
