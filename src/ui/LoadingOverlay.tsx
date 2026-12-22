@@ -44,6 +44,8 @@ export default function LoadingOverlay() {
   const loading = !started || pending > 0
   const [state, dispatch] = useReducer(startupReducer, undefined, () => initialStartup(performance.now()))
   const { phase, introPlayed } = state
+  // the idle screen saver never starts while this card covers the page
+  useEffect(() => useLoading.setState({ overlay: phase !== 'hidden' }), [phase])
   const [pct, setPct] = useState(0)
   const [cardShown, setCardShown] = useState(false)
   // read once at mount: a later change never restarts (and so never loops) the intro

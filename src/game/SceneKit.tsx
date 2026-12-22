@@ -1,5 +1,5 @@
 import { useCallback, useLayoutEffect, useRef } from 'react'
-import { useThree } from '@react-three/fiber'
+import { useFrame, useThree } from '@react-three/fiber'
 import { Environment, PerformanceMonitor, useTexture } from '@react-three/drei'
 import { Bloom, EffectComposer, N8AO, SMAA, ToneMapping } from '@react-three/postprocessing'
 import { ToneMappingMode } from 'postprocessing'
@@ -7,6 +7,7 @@ import * as THREE from 'three'
 import { create } from 'zustand'
 import { useUI } from '../state/ui'
 import { useInput } from '../state/input'
+import { keepElapsed } from '../state/clockKeep.mjs'
 
 /** Lighting + sky + post-processing shared by every scene (mounted once in App so scene switches don't reload them). */
 const SUN: [number, number, number] = [22, 32, 14]
@@ -127,5 +128,19 @@ export function ShaderWarmup() {
   useLayoutEffect(() => {
     gl.compile(scene, camera)
   }, [gl, scene, camera])
+  return null
+}
+
+/**
+ * R3F's setFrameloop() resets `clock.elapsedTime` to 0 on every change (the idle screen saver pauses the loop).
+ * Runs before every other frame subscriber and keeps the elapsed time monotonic, so absolute-time consumers
+ * (blink schedules, fireworks) never stall after a resume.
+ */
+export function ClockKeeper(): null {
+  const last = useRef(0)
+  useFrame(({ clock }) => {
+    clock.elapsedTime = keepElapsed(last.current, clock.elapsedTime)
+    last.current = clock.elapsedTime
+  }, -1000)
   return null
 }

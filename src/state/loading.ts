@@ -11,9 +11,11 @@ interface LoadingState {
   started: boolean
   /** set once the Canvas subtree threw (rejected chunk/texture/model, renderer init failure) */
   failed: null | 'failed'
+  /** the loader overlay (intro, scene-switch card, error card) is on screen; true from the first render */
+  overlay: boolean
 }
 
-export const useLoading = create<LoadingState>()(() => ({ pending: 0, started: false, failed: null }))
+export const useLoading = create<LoadingState>()(() => ({ pending: 0, started: false, failed: null, overlay: true }))
 
 export const loadingFailed = () => useLoading.setState({ failed: 'failed' })
 

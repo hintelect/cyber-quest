@@ -1,7 +1,7 @@
-import { STAGES } from '../../data/stages'
+import { STAGES, STAGE_SHORT_NAMES } from '../../data/stages'
 import { showToast } from '../../state/ui'
 
-export const SHORT_NAMES = ['Пароли', 'Съобщения', 'Лични данни', 'Измами', 'Сърфиране', 'Финал'] as const
+export const SHORT_NAMES = STAGE_SHORT_NAMES
 
 const W = 1600
 const H = 1130

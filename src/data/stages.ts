@@ -24,6 +24,8 @@ export const STAGES: Stage[] = [
   { id: 6, name: 'Финално предизвикателство', color: '#ffc83d', symbol: 'star', locked: true, built: true },
 ]
 
+export const STAGE_SHORT_NAMES = ['Пароли', 'Съобщения', 'Лични данни', 'Измами', 'Сърфиране', 'Финал'] as const
+
 /** Everything reads as open in showcase mode or while the demo switch is on (saved progress is never changed). */
 export const isOpenAll = () => SHOWCASE || useDemo.getState().demoUnlock
 

@@ -4,6 +4,7 @@ import { useProgress } from '../../state/progress'
 import { useUI } from '../../state/ui'
 import { useCompact } from '../media'
 import { MINIMAP_DRAWERS } from './drawers'
+import { useScreenSaver } from '../../state/screenSaver'
 import type { MapCtx, MinimapView } from './kit'
 
 const SIZE = 120
@@ -38,6 +39,7 @@ export default function Minimap() {
       if (document.hidden) return
       const ui = useUI.getState()
       if (ui.activeMission !== null) return
+      if (useScreenSaver.getState().phase === 'on') return
       const progress = useProgress.getState()
       const drawer = MINIMAP_DRAWERS[ui.scene]
       const view = drawer?.view ?? DEFAULT_VIEW

@@ -1,0 +1,206 @@
+/* Idle screen saver. Tokens live on .ss only (none on the document root) and no loader (.cq) rule is reused. */
+.ss-vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.ss {
+  --ss-ink: #1a2c57;
+  --ss-gold-hi: #fff0a8;
+  --ss-gold: #ffc83d;
+  --ss-gold-lo: #f0961c;
+  --ss-gold-edge: #e7b94a;
+  --ss-night-top: #14224a;
+  --ss-night-bottom: #2a1f5c;
+  --ss-night-glow: rgba(120, 110, 230, 0.28);
+  --ss-star: #dfe6ff;
+  --ss-card-top: #1e3468;
+  --ss-card-bottom: #0e1a3c;
+  --ss-card-border: rgba(120, 190, 255, 0.45);
+  --ss-made-text: #ffffff;
+  --ss-medal-ring: #ffffff;
+  --ss-medal-num: #0e1a3a;
+  --ss-medal-off: #3d4660;
+  --ss-medal-off-ring: #6b7697;
+  --ss-medal-off-num: #aeb9d6;
+  --ss-medal-label: #e6ecf7;
+  --ss-s1: #2b8cff;
+  --ss-s2: #a855f7;
+  --ss-s3: #3ddc4a;
+  --ss-s4: #ff8a1f;
+  --ss-s5: #dfe8f5;
+  --ss-s6: #ffc83d;
+  --ss-medal: clamp(36px, 4.4cqw, 60px);
+  --ss-fs-title: clamp(32px, 6cqw, 64px);
+  --ss-fs-made: calc(var(--ss-fs-title) * 0.4);
+  --ss-fs-num: clamp(19px, 2.1cqw, 28px);
+  --ss-fs-stage: clamp(12px, 1.3cqw, 16px);
+
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  container-type: size;
+  overflow: hidden;
+  font-family: 'Nunito', ui-rounded, system-ui, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.ss[data-phase='in'] { animation: ss-in 1000ms linear both; }
+.ss[data-phase='on'] { cursor: none; }
+.ss[data-phase='out'] { animation: ss-out 240ms linear both; pointer-events: none; }
+@keyframes ss-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ss-out { to { opacity: 0; } }
+
+/* sky */
+.ss-sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--ss-night-top), var(--ss-night-bottom));
+}
+.ss-sky-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 50% at 50% 45%, var(--ss-night-glow), transparent);
+}
+.ss-sky-group { position: absolute; inset: 0; will-change: opacity; }
+.ss-dot { position: absolute; border-radius: 999px; background: var(--ss-star); }
+.ss-spark { position: absolute; display: block; color: var(--ss-star); fill: currentColor; }
+
+/* drifting pieces: below the card, transform only */
+.ss-layer { position: absolute; inset: 0; }
+.ss-piece {
+  position: absolute;
+  overflow: visible;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+.ss-s { width: 6cqmin; height: 6cqmin; }
+.ss-m { width: 9cqmin; height: 9cqmin; }
+.ss-l { width: 13cqmin; height: 13cqmin; }
+.ss-xl { width: 18cqmin; height: 18cqmin; }
+
+/* the progress card: one moving block, above every piece */
+.ss-credit {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 92%;
+  will-change: transform, opacity;
+  transition: opacity 1500ms cubic-bezier(0.77, 0, 0.175, 1);
+}
+.ss-banner {
+  background: linear-gradient(180deg, #2a4378, var(--ss-ink) 55%, var(--ss-night-top));
+  border: 3px solid var(--ss-gold-edge);
+  border-radius: 22px;
+  padding: 12px 32px;
+}
+.ss-banner-text {
+  margin: 0;
+  font-weight: 900;
+  font-size: var(--ss-fs-title);
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  padding-bottom: 0.06em;
+  background: linear-gradient(180deg, var(--ss-gold-hi), var(--ss-gold) 55%, var(--ss-gold-lo));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.ss-card {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  background: linear-gradient(180deg, var(--ss-card-top), var(--ss-card-bottom));
+  border: 2px solid var(--ss-card-border);
+  border-radius: 22px;
+  padding: 24px 32px;
+}
+.ss-medals {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(6, calc(var(--ss-medal) * 1.9));
+  gap: 12px 8px;
+}
+@container (max-width: 640px) {
+  .ss-medals { grid-template-columns: repeat(3, calc(var(--ss-medal) * 1.9)); }
+}
+.ss-stage { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; }
+.ss-stage:nth-child(1) { --ss-stage-c: var(--ss-s1); }
+.ss-stage:nth-child(2) { --ss-stage-c: var(--ss-s2); }
+.ss-stage:nth-child(3) { --ss-stage-c: var(--ss-s3); }
+.ss-stage:nth-child(4) { --ss-stage-c: var(--ss-s4); }
+.ss-stage:nth-child(5) { --ss-stage-c: var(--ss-s5); }
+.ss-stage:nth-child(6) { --ss-stage-c: var(--ss-s6); }
+.ss-medal {
+  width: var(--ss-medal);
+  height: var(--ss-medal);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-weight: 900;
+  font-size: var(--ss-fs-num);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ss-medal-off-num);
+  background: var(--ss-medal-off);
+  border: calc(var(--ss-medal) * 0.08) solid var(--ss-medal-off-ring);
+}
+.ss-stage[data-done='true'] .ss-medal {
+  color: var(--ss-medal-num);
+  background: var(--ss-stage, var(--ss-stage-c));
+  border-color: var(--ss-medal-ring);
+}
+.ss-stage-name {
+  font-weight: 800;
+  font-size: var(--ss-fs-stage);
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--ss-medal-label);
+}
+.ss-xp {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  font-weight: 900;
+  font-size: var(--ss-fs-num);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ss-xp-pts { display: inline-flex; align-items: center; gap: 8px; color: var(--ss-gold); }
+.ss-star { width: 1em; height: 1em; flex-shrink: 0; fill: var(--ss-gold); stroke: var(--ss-ink); stroke-width: 1.5; stroke-linejoin: round; }
+.ss-level { color: var(--ss-medal-label); }
+.ss-made {
+  margin: 0;
+  font-weight: 800;
+  font-size: var(--ss-fs-made);
+  line-height: 1.25;
+  white-space: nowrap;
+  color: #fff;
+}
+
+/* belt and braces: the JS already switches to the still scene */
+@media (prefers-reduced-motion: reduce) {
+  .ss[data-phase='in'] { animation-duration: 240ms; }
+}
